@@ -3,6 +3,8 @@ package fr.hadriel.controllers;
 import org.springframework.web.bind.annotation.RestController;
 
 import fr.hadriel.model.Function;
+import fr.hadriel.model.dto.FunctionCreateDTO;
+import fr.hadriel.model.dto.FunctionUpdateDTO;
 import fr.hadriel.services.FunctionService;
 
 import java.util.List;
@@ -31,15 +33,15 @@ public class FunctionController {
     }
 
     @PostMapping
-    public ResponseEntity<Function> create(@RequestBody Function function) {
-        var result = functionService.create(function);
+    public ResponseEntity<Function> create(@RequestBody FunctionCreateDTO dto) {
+        var result = functionService.create(dto);
         return new ResponseEntity<>(result, HttpStatus.CREATED);
     }
 
     @GetMapping
     public ResponseEntity<List<Function>> all() {
-        List<Function> functions = functionService.all();
-        return ResponseEntity.ok(functions);
+        var result = functionService.all();
+        return ResponseEntity.ok(result);
     }
     
     @GetMapping("/{id}")
@@ -49,10 +51,10 @@ public class FunctionController {
             .orElse(ResponseEntity.notFound().build());
     }
 
-    @PutMapping
-    public ResponseEntity<Function> update(@RequestBody Function function) {
+    @PutMapping("/{id}")
+    public ResponseEntity<Function> update(@PathVariable long id, @RequestBody FunctionUpdateDTO dto) {
         try {
-            var updatedFunction = functionService.update(function);
+            var updatedFunction = functionService.update(id, dto);
             return ResponseEntity.ok(updatedFunction);
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();

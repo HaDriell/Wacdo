@@ -7,28 +7,36 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import fr.hadriel.model.Restaurant;
+import fr.hadriel.model.dto.RestaurantCreateDTO;
+import fr.hadriel.model.dto.RestaurantUpdateDTO;
 import fr.hadriel.repositories.RestaurantRepository;
+import fr.hadriel.services.mapper.RestaurantMapper;
 import fr.hadriel.specifications.RestaurantSpecifications;
 
 @Service
 public class RestaurantService {
 
+    private final RestaurantMapper restaurantMapper;
     private final RestaurantRepository restaurantRepository;
 
-    public RestaurantService(RestaurantRepository restaurantRepository) {
+    public RestaurantService(
+        RestaurantMapper restaurantMapper,
+        RestaurantRepository restaurantRepository) {
+        this.restaurantMapper = restaurantMapper;
         this.restaurantRepository = restaurantRepository;
     }
 
-    public Restaurant create(Restaurant restaurant) {
-        if (restaurant.getId() != 0) {
-            throw new RuntimeException();
-        }
-        return restaurantRepository.save(restaurant);
+    public Restaurant create(RestaurantCreateDTO dto) {
+        var entity = restaurantMapper.toEntity(dto);
+        return restaurantRepository.save(entity);
     }
 
-    public Restaurant update(Restaurant restaurant) {
-        restaurantRepository.findById(restaurant.getId()).orElseThrow();
-        return restaurantRepository.save(restaurant);
+    public Restaurant update(long id, RestaurantUpdateDTO dto) {
+        var entity = restaurantRepository.findById(id).orElseThrow();
+        
+        restaurantMapper.copy(dto, entity);
+
+        return restaurantRepository.save(entity);
     }
 
     public void delete(long id) {

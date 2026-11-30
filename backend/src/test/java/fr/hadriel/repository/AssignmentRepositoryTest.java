@@ -82,8 +82,8 @@ public class AssignmentRepositoryTest {
         makeAssignment(restaurant, manager, alice);
         makeAssignment(restaurant, equipier, bob);
 
-        assertEquals(2, assignmentRepository.findByAssigneeId(alice.getId()).count());
-        assertEquals(1, assignmentRepository.findByAssigneeId(bob.getId()).count());
-        assertEquals(0, assignmentRepository.findByAssigneeId(charlie.getId()).count());
+        assertEquals(2, assignmentRepository.findByAssigneeId(alice.getId()).size());
+        assertEquals(1, assignmentRepository.findByAssigneeId(bob.getId()).size());
+        assertEquals(0, assignmentRepository.findByAssigneeId(charlie.getId()).size());
     }
 }

@@ -2,7 +2,9 @@ package fr.hadriel.controllers;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import fr.hadriel.model.Assignment;
+import fr.hadriel.model.dto.AssignmentCreateDTO;
+import fr.hadriel.model.dto.AssignmentDTO;
+import fr.hadriel.model.dto.AssignmentUpdateDTO;
 import fr.hadriel.services.AssignmentService;
 
 import java.util.List;
@@ -31,28 +33,28 @@ public class AssignmentController {
     }
 
     @PostMapping
-    public ResponseEntity<Assignment> create(@RequestBody Assignment assignment) {
-        var result = assignmentService.create(assignment);
+    public ResponseEntity<AssignmentDTO> create(@RequestBody AssignmentCreateDTO dto) {
+        var result = assignmentService.create(dto);
         return new ResponseEntity<>(result, HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<List<Assignment>> all() {
-        List<Assignment> assignments = assignmentService.all();
-        return ResponseEntity.ok(assignments);
+    public ResponseEntity<List<AssignmentDTO>> all() {
+        var result = assignmentService.all();
+        return ResponseEntity.ok(result);
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<Assignment> one(@PathVariable long id) {
+    public ResponseEntity<AssignmentDTO> one(@PathVariable long id) {
         return assignmentService.find(id)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
 
-    @PutMapping
-    public ResponseEntity<Assignment> update(@RequestBody Assignment assignment) {
+    @PutMapping("/{id}")
+    public ResponseEntity<AssignmentDTO> update(@PathVariable long id, @RequestBody AssignmentUpdateDTO dto) {
         try {
-            var updatedAssignment = assignmentService.update(assignment);
+            var updatedAssignment = assignmentService.update(id, dto);
             return ResponseEntity.ok(updatedAssignment);
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();

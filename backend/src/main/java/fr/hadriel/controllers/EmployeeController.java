@@ -2,9 +2,11 @@ package fr.hadriel.controllers;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import fr.hadriel.model.dto.AssignmentDTO;
 import fr.hadriel.model.dto.EmployeeCreateDTO;
 import fr.hadriel.model.dto.EmployeeDTO;
 import fr.hadriel.model.dto.EmployeeUpdateDTO;
+import fr.hadriel.services.AssignmentService;
 import fr.hadriel.services.EmployeeService;
 
 import java.util.List;
@@ -12,6 +14,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,9 +29,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 @RequestMapping("/api/employees")
 public class EmployeeController {
 
+    private final AssignmentService assignmentService;
     private final EmployeeService employeeService;
 
-    public EmployeeController(EmployeeService employeeService) {
+    public EmployeeController(
+        AssignmentService assignmentService,
+        EmployeeService employeeService) {
+        this.assignmentService = assignmentService;
         this.employeeService = employeeService;
     }
 
@@ -40,8 +47,8 @@ public class EmployeeController {
 
     @GetMapping
     public ResponseEntity<List<EmployeeDTO>> all() {
-        List<EmployeeDTO> assignments = employeeService.all();
-        return ResponseEntity.ok(assignments);
+        var result = employeeService.all();
+        return ResponseEntity.ok(result);
     }
     
     @GetMapping("/{id}")
@@ -66,4 +73,17 @@ public class EmployeeController {
         employeeService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/{id}/assignments")
+    public ResponseEntity<List<AssignmentDTO>> assignments(@PathVariable long id) {
+        var assignments = assignmentService.allWithAssigneeId(id);
+        return ResponseEntity.ok(assignments);
+    }
+
+    @GetMapping("/idle")
+    public ResponseEntity<List<EmployeeDTO>> idle() {
+        var result = employeeService.allIdle();
+        return ResponseEntity.ok(result);
+    }
+
 }

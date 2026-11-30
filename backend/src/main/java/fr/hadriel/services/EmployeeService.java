@@ -18,7 +18,9 @@ public class EmployeeService {
     private final EmployeeMapper employeeMapper;
     private final EmployeeRepository employeeRepository;
 
-    public EmployeeService(EmployeeMapper employeeMapper, EmployeeRepository employeeRepository) {
+    public EmployeeService(
+        EmployeeMapper employeeMapper, 
+        EmployeeRepository employeeRepository) {
         this.employeeMapper = employeeMapper;
         this.employeeRepository = employeeRepository;
     }
@@ -50,6 +52,12 @@ public class EmployeeService {
 
     public List<EmployeeDTO> all() {
         return employeeRepository.findAll().stream()
+            .map(employeeMapper::toDto)
+            .collect(Collectors.toList());
+    }
+
+    public List<EmployeeDTO> allIdle() {
+        return employeeRepository.findIdleEmployees().stream()
             .map(employeeMapper::toDto)
             .collect(Collectors.toList());
     }

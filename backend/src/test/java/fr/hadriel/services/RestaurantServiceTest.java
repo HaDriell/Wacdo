@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import fr.hadriel.model.Restaurant;
+import fr.hadriel.model.dto.RestaurantCreateDTO;
 
 @SpringBootTest
 public class RestaurantServiceTest {
@@ -27,11 +27,11 @@ public class RestaurantServiceTest {
         final var Annecy = "Annecy";
         final var Unknown = "Unknown";
 
-        restaurantService.create(Restaurant.builder().name(Wacdo).zipCode(ZipLyon1).city(Lyon).build());
-        restaurantService.create(Restaurant.builder().name(KFC).zipCode(ZipLyon1).city(Lyon).build());
-        restaurantService.create(Restaurant.builder().name(Wacdo).zipCode(ZipLyon2).city(Lyon).build());
-        restaurantService.create(Restaurant.builder().name(Wacdo).zipCode(ZipAnnecy).city(Annecy).build());
-        restaurantService.create(Restaurant.builder().name(KFC).zipCode(ZipAnnecy).city(Annecy).build());
+        restaurantService.create(RestaurantCreateDTO.builder().name(Wacdo).zipCode(ZipLyon1).city(Lyon).build());
+        restaurantService.create(RestaurantCreateDTO.builder().name(KFC).zipCode(ZipLyon1).city(Lyon).build());
+        restaurantService.create(RestaurantCreateDTO.builder().name(Wacdo).zipCode(ZipLyon2).city(Lyon).build());
+        restaurantService.create(RestaurantCreateDTO.builder().name(Wacdo).zipCode(ZipAnnecy).city(Annecy).build());
+        restaurantService.create(RestaurantCreateDTO.builder().name(KFC).zipCode(ZipAnnecy).city(Annecy).build());
 
         // Various grouped criterias
         assertEquals(3, restaurantService.filtered(Wacdo, null, null).size());
