@@ -14,6 +14,7 @@ import fr.hadriel.model.dto.EmployeeUpdateDTO;
 public interface EmployeeMapper {
     public static final EmployeeMapper Instance = Mappers.getMapper(EmployeeMapper.class);
 
+    @Mapping(target = "password", ignore = true)
     @Mapping(target = "id", ignore = true)
     Employee toEntity(EmployeeCreateDTO dto);
 

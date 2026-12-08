@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import fr.hadriel.model.dto.EmployeeCreateDTO;
@@ -17,16 +18,20 @@ public class EmployeeService {
 
     private final EmployeeMapper employeeMapper;
     private final EmployeeRepository employeeRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public EmployeeService(
         EmployeeMapper employeeMapper, 
-        EmployeeRepository employeeRepository) {
+        EmployeeRepository employeeRepository,
+        PasswordEncoder passwordEncoder) {
         this.employeeMapper = employeeMapper;
         this.employeeRepository = employeeRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public EmployeeDTO create(EmployeeCreateDTO dto) {
         var entity = employeeMapper.toEntity(dto);
+        entity.setPassword(passwordEncoder.encode(dto.getPassword()));
 
         entity = employeeRepository.save(entity);
 
