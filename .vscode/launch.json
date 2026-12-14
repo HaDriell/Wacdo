@@ -6,9 +6,11 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Current File",
+            "name": "Spring Boot-App<wacdo>",
             "request": "launch",
-            "mainClass": "${file}"
+            "cwd": "${workspaceFolder}/backend",
+            "mainClass": "fr.hadriel.App",
+            "projectName": "wacdo"
         }
     ]
 }
